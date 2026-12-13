@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palinkėjimas klasei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&family=Courgette&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3a2418;--muted:#7a5e4c;--red:#b3263e;--pine:#2f6b52;--felt:#fffaf2;--stitch:#d6c09d;--kc:none;--kr:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#efe5d4 var(--kc);background-size:30px 27px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 32px}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.top{background:#b3263e var(--kr);background-size:20px 18px;color:#f8dc85;text-align:center;border-radius:20px;padding:16px 14px 14px;max-width:520px;margin:0 auto;position:relative;box-shadow:0 5px 0 #6f1222,0 12px 24px rgba(90,20,25,.25)}
+.top::after{content:"";position:absolute;inset:7px;border:2.5px dashed rgba(255,245,230,.8);border-radius:14px;pointer-events:none}
+.top h1{font-size:40px;text-shadow:0 3px 0 #6e3f0c}
+.top p{margin:4px 0 0;color:#fff;font-weight:800}
+.felt{position:relative;background:var(--felt);border-radius:22px;box-shadow:0 5px 0 #e0cdb0,0 14px 30px rgba(80,40,15,.2);max-width:520px;margin:18px auto 0;padding:24px 20px}
+.felt::after{content:"";position:absolute;inset:8px;border:2.5px dashed var(--stitch);border-radius:15px;pointer-events:none}
+.felt>*{position:relative;z-index:1}
+form{display:grid;gap:14px}
+label{font-weight:800;display:block;margin-bottom:4px}
+textarea,input[type=text]{width:100%;font-size:18px;padding:12px 14px;border-radius:14px;border:2px dashed var(--stitch);background:#fff;color:var(--ink);outline:0}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--red)}
+.hint{font-size:15px;color:var(--muted);margin:4px 0 0}
+.yarns{display:flex;flex-wrap:wrap;gap:10px}
+.yarns label{width:50px;height:50px;border-radius:50%;position:relative;margin:0;cursor:pointer}
+.yarns input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.yarns label:has(input:checked){box-shadow:0 0 0 3px var(--felt),0 0 0 6px var(--ink)}
+.yarns label:focus-within{box-shadow:0 0 0 3px var(--felt),0 0 0 6px var(--red)}
+button{cursor:pointer;min-height:52px;border-radius:999px;border:0;padding:12px 24px;font:800 20px "Baloo 2",Nunito,sans-serif;outline:2px dashed rgba(255,255,255,.55);outline-offset:-6px;background:linear-gradient(#c9364f,#a21f36);color:#fff;box-shadow:0 4px 0 #6f1222,0 10px 18px rgba(120,20,30,.25);width:100%}
+button:disabled{opacity:.55}
+button:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--red)}
+.sec{background:var(--felt);color:var(--ink);outline-color:var(--stitch);box-shadow:0 4px 0 #dcc7a6}
+#ok{display:none;text-align:center}
+#ok h2{font:400 34px/1.2 Courgette,cursive;color:var(--red);margin:6px 0}
+#ok p{margin:0 0 16px}
+#err{color:var(--red);font-weight:800;margin:0}
+</style>
+<script>
+{
+const sh=(h,p)=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(p<0?v*(1+p):v+(255-v)*p);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const tile=(c,w,h)=>`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${sh(c,.32)}'/><stop offset='.65' stop-color='${c}'/><stop offset='1' stop-color='${sh(c,-.18)}'/></linearGradient></defs><rect width='${w}' height='${h}' fill='${sh(c,-.3)}'/><path d='M${w*.06} ${h*.03}C${w*.32} ${-h*.06} ${w*.5} ${h*.5} ${w*.5} ${h*.98}C${w*.3} ${h} ${w*.01} ${h*.55} ${w*.06} ${h*.03}Z' fill='url(%23g)'/><path d='M${w*.94} ${h*.03}C${w*.68} ${-h*.06} ${w*.5} ${h*.5} ${w*.5} ${h*.98}C${w*.7} ${h} ${w*.99} ${h*.55} ${w*.94} ${h*.03}Z' fill='url(%23g)'/></svg>`;
+const u=s=>`url("data:image/svg+xml,${s.replace(/</g,'%3C').replace(/>/g,'%3E').replace(/#/g,'%23')}")`;
+const r=document.documentElement.style;r.setProperty('--kc',u(tile('#f4ecdf',30,27)));r.setProperty('--kr',u(tile('#b3263e',20,18)));window.SH=sh;
+}
+</script>
+</head>
+<body>
+<header class="top"><h1>Mūsų megztinis</h1><p>IA klasės palinkėjimai</p></header>
+<main class="felt">
+  <form id="f">
+    <div><label for="w">Tavo palinkėjimas klasei kitiems metams</label>
+      <textarea id="w" maxlength="120" required placeholder="Pvz.: Kad kitais metais būtume dar draugiškesni"></textarea>
+      <p class="hint" id="left">Liko 120 simbolių</p></div>
+    <div><label for="n">Vardas <span class="hint" style="display:inline">(nebūtina)</span></label><input type="text" id="n" maxlength="30" autocomplete="off"></div>
+    <div><label id="yl">Išsirink siūlų spalvą</label><div class="yarns" id="yarns" role="radiogroup" aria-labelledby="yl"></div></div>
+    <p id="err" role="alert"></p>
+    <button id="go" type="submit">Įmegzti į megztinį</button>
+  </form>
+  <div id="ok"><svg width="90" height="90" viewBox="0 0 70 70" id="okBall" aria-hidden="true"></svg><h2>Ačiū!</h2><p>Pažiūrėk į lentą – tavo eilė jau mezgama.</p><button class="sec" id="again" type="button">Parašyti dar vieną</button></div>
+</main>
+<script>
+{
+const sh=window.SH,$=id=>document.getElementById(id);
+const Y=[{n:'Spanguolių raudona',c:'#b3263e'},{n:'Eglių žalia',c:'#2f6b52'},{n:'Sniego balta',c:'#f1eadf'},{n:'Medaus geltona',c:'#e0a536'},{n:'Cinamono ruda',c:'#8a5236'},{n:'Žiemos mėlyna',c:'#3a6694'}];
+let uid=0,cy=Math.random()*6|0;
+function ball(cx,cy0,r,y){const id='b'+(uid++),c=y.c;let s=`<defs><radialGradient id="r${id}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${sh(c,.35)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${sh(c,-.45)}"/></radialGradient><clipPath id="c${id}"><circle cx="${cx}" cy="${cy0}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy0}" r="${r}" fill="url(#r${id})"/><g clip-path="url(#c${id})" fill="none" stroke-linecap="round">`;
+  [-28,38,104].forEach((a,gi)=>{s+=`<g transform="rotate(${a} ${cx} ${cy0})">`;for(let j=-3;j<=3;j++){const yy=cy0+j*r*.2;s+=`<path d="M${cx-r} ${yy}Q${cx} ${yy+r*(.55-gi*.12)} ${cx+r} ${yy}" stroke="${j%2?sh(c,.3):sh(c,-.28)}" stroke-width="${r*.07}" opacity=".75"/>`}s+='</g>'});
+  return s+'</g>'}
+$('yarns').innerHTML=Y.map((y,i)=>`<label title="${y.n}"><svg width="50" height="50" viewBox="0 0 70 70">${ball(35,35,32,y)}</svg><input type="radio" name="y" value="${i}" aria-label="${y.n}"${i===cy?' checked':''}></label>`).join('');
+const left=()=>{$('left').textContent='Liko '+(120-$('w').value.length)+' simbolių'};$('w').oninput=left;
+$('f').onsubmit=async e=>{e.preventDefault();const w=$('w').value.trim();
+  if(!w){$('err').textContent='Parašyk bent trumpą palinkėjimą.';$('w').focus();return}
+  const c=+(document.querySelector('input[name=y]:checked')?.value||0);
+  $('go').disabled=true;$('go').textContent='Siunčiama…';$('err').textContent='';
+  try{const r=await fetch('/api/wish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({w,n:$('n').value.trim(),c})});
+    if(!r.ok)throw 0;
+    $('okBall').innerHTML=ball(35,35,32,Y[c]);$('f').style.display='none';$('ok').style.display='block';$('w').value='';left()}
+  catch(err){$('err').textContent='Nepavyko išsiųsti. Patikrink internetą ir bandyk dar kartą.'}
+  finally{$('go').disabled=false;$('go').textContent='Įmegzti į megztinį'}};
+$('again').onclick=()=>{$('ok').style.display='none';$('f').style.display='grid';$('w').focus()};
+}
+</script>
+</body>
+</html>
